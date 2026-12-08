@@ -1,0 +1,18 @@
+{% comment %}
+django_module/tables/templates/tables/blocks/actions/table/columns.html
+   Действие таблицы: выбор видимых колонок.
+   Параметры: action
+   Слоты: —
+{% endcomment %}
+
+<div class="dropdown">
+  <button class="p-1 text-secondary border-0 bg-transparent {{ action.css_class }}"
+          type="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+          title="{{ action.label|default:'Колонки' }}">
+    <i class="bi {{ action.icon|default:'bi-layout-three-columns' }}"></i>
+    {% if action.label %}<span class="d-none d-md-inline ms-1">{{ action.label }}</span>{% endif %}
+  </button>
+  <div class="dropdown-menu dropdown-menu-end p-2" id="{% if t.table_id %}columns-selector-{{ t.table_id }}{% else %}columns-selector{% endif %}"></div>
+</div>

@@ -1,0 +1,20 @@
+{% comment %}
+django_module/tables/templates/tables/blocks/empty.html
+   Пустое состояние таблицы с иконкой, подсказкой и ссылкой.
+   Параметры: icon, message, hint, link
+   Слоты: —
+{% endcomment %}
+
+<div class="text-center py-0 text-muted">
+  <i class="bi {{ icon|default:'bi-inbox' }} display-4 d-block mb-2"></i>
+  <span class="fw-medium">{{ message|default:'Ничего не найдено' }}</span>
+  {% if hint %}
+    <p class="small text-muted mb-2">
+      {% if link %}
+        <a href="{% url link %}" class="text-decoration-none text-muted">{{ hint }}</a>
+      {% else %}
+        {{ hint }}
+      {% endif %}
+    </p>
+  {% endif %}
+</div>

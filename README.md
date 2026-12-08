@@ -25,7 +25,7 @@
 ## Состав
 
 ```text
-django_modules/tables/
+django_module/tables/
 ├── config/
 │   ├── table.py          # Column, TableConfig
 │   ├── actions_row.py    # ActionRowLink, ActionRowModal
@@ -44,11 +44,11 @@ django_modules/tables/
 Установка из публичного git-репозитория (тег `v1.0.2`):
 
 ```bash
-pip install "django-module-tables @ git+https://github.com/Vlad-Korolev/django-module-tables.git@v1.0.2"
+pip install "django-module-tables @ git+https://github.com/Vlad-Korolev/django-module-tables.git@v2.0.0"
 ```
 
 ```python
-INSTALLED_APPS += ["django_modules.tables"]
+INSTALLED_APPS += ["django_module.tables"]
 ```
 
 Для таблицы без пагинации других модулей не нужно.
@@ -56,11 +56,11 @@ INSTALLED_APPS += ["django_modules.tables"]
 Если нужна пагинация, установите её отдельно:
 
 ```bash
-pip install "django-module-paginator @ git+https://github.com/Vlad-Korolev/django-module-paginator.git@v1.0.1"
+pip install "django-module-paginator @ git+https://github.com/Vlad-Korolev/django-module-paginator.git@v2.0.0"
 ```
 
 ```python
-INSTALLED_APPS += ["django_modules.paginator"]
+INSTALLED_APPS += ["django_module.paginator"]
 ```
 
 Скрипты (в `base.html`):
@@ -77,7 +77,7 @@ CSS: отдельного файла нет — таблица использу�
 ## Быстрый старт
 
 ```python
-from django_modules.tables import (
+from django_module.tables import (
     ActionRowLink, ActionRowModal, ActionTableExport,
     Column, TableConfig, resolve_sort,
 )
@@ -209,12 +209,12 @@ pytest tests/test_tables.py
 
 - Django ≥ 4.2, Bootstrap 5.3, Bootstrap Icons;
 - HTMX 1.9+ — сортировка и переходы;
-- `django_modules.paginator` — если нужна пагинация;
+- `django_module.paginator` — если нужна пагинация;
 - `django-rules` — опционально.
 
 ## Миграция из `apps.extensions`
 
-Импорты: `apps.extensions.tables...` → `django_modules.tables...`.
+Импорты: `apps.extensions.tables...` → `django_module.tables...`.
 
 Старые пути шаблонов:
 
