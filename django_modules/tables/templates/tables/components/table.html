@@ -1,0 +1,150 @@
+{% comment %}
+django_modules/tables/templates/tables/components/table.html
+   Таблица по конфигу: шапка, действия, сортировка, пустое состояние и пагинация.
+   Параметры: table, pagination, sort
+   Слоты: —
+{% endcomment %}
+
+{% load static %}
+{% load table_tags %}
+
+{% with t=table %}
+  {# Конфиг важнее контекста: sort можно передать в TableConfig. #}
+  {% firstof t.sort sort as table_sort %}
+
+  {# Проверяем право на просмотр таблицы — один раз. #}
+  {% check_perm t.permission as can_view_table %}
+
+  <div class="position-relative">
+    <div class="card border shadow-sm mb-3">
+
+      {# Шапка: заголовок, действия и счётчик — независимо от наличия title #}
+      {% if t.title or can_view_table and t.actions_table or can_view_table and pagination.paginator %}
+        <div class="card-header bg-light d-flex justify-content-between align-items-center py-2">
+          {% if t.title %}
+            <span class="fw-semibold small text-uppercase text-muted">
+              <i class="bi {{ t.icon|default:'bi-table' }} me-2"></i>{{ t.title }}
+            </span>
+          {% endif %}
+          <div class="d-flex align-items-center gap-2 ms-auto">
+
+            {# Actions таблицы — только если есть право на просмотр #}
+            {% if can_view_table and t.actions_table %}
+              {% for action in t.actions_table %}
+                {% if t.items or action.table_empty %}
+                  {% check_perm action.permission as can_do %}
+                  {% if can_do %}
+                    {% if not forloop.first %}<span class="vr mx-1 my-1"></span>{% endif %}
+                    {% include action.template with action=action %}
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+
+            {# Счётчик записей — только если есть право на просмотр #}
+            {% if can_view_table and pagination and pagination.paginator %}
+              <span class="badge bg-light text-muted border">
+                {% plural_ru pagination.paginator.count "запись" "записи" "записей" %}
+              </span>
+            {% endif %}
+
+          </div>
+        </div>
+      {% endif %}
+
+      {# Тело: зависит от прав и данных #}
+      {% if not can_view_table %}
+        {# Нет прав — сообщение #}
+        <div class="card-body">
+          {% include "tables/blocks/permission.html" with message=t.permission_message hint=t.permission_hint %}
+        </div>
+      {% elif t.items %}
+        {# Есть данные — таблица #}
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0"{% if t.table_id %} data-table-id="{{ t.table_id }}" data-columns-selector="columns-selector-{{ t.table_id }}"{% endif %}>
+              <thead class="table-light">
+                <tr>
+                  {% for col in t.columns %}
+                    <th class="small text-uppercase text-muted {{ col.th_class|default:'' }}"
+                        data-col="{{ col.id }}">
+                      {% if col.align == "center" %}<div class="d-flex justify-content-center">{% elif col.align == "end" %}<div class="d-flex justify-content-end">{% endif %}
+
+                        {% if col.sort and t.sortable %}
+                          {% sort_url col.sort as col_sort_url %}
+                          <a href="#" class="text-muted text-decoration-none text-nowrap"
+                            hx-get="{{ col_sort_url }}"
+                            hx-target="{{ t.target }}"
+                            hx-indicator="{{ t.target }}"
+                            hx-push-url="true"
+                            hx-headers='{"HX-Target": "{{ t.target }}"}'>
+                            {{ col.label }}
+                            {% if table_sort == col.sort %}<i class="bi bi-sort-down"></i>
+                            {% elif table_sort == "-"|add:col.sort %}<i class="bi bi-sort-up"></i>
+                            {% else %}<i class="bi bi-list opacity-50"></i>{% endif %}
+                          </a>
+                        {% else %}
+                          {{ col.label }}
+                        {% endif %}
+                      {% if col.align == "center" or col.align == "end" %}</div>{% endif %}
+                    </th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in t.items %}
+                  {% if t.row_clickable and t.row_click_url %}
+                    {% url t.row_click_url item|getattr:t.row_click_url_param as row_click_url %}
+                  {% endif %}
+                  <tr {% if row_click_url %}
+                        class="table-row-clickable"
+                        hx-get="{{ row_click_url }}"
+                        hx-target="{{ t.row_click_target|default:'#modal-content' }}"
+                        hx-trigger="click"
+                        hx-swap="innerHTML"
+                        data-bs-toggle="modal"
+                        data-bs-target="{{ t.row_click_modal|default:'#modal' }}"
+                      {% endif %}>
+                    {% for col in t.columns %}
+                      <td class="{{ col.td_class|default:'' }}" data-col="{{ col.id }}" {% if col.copy %} title='Скопировать' data-copy="{% if col.copy_data %}{{ col.copy_data }}{% else %}{{ item|getattr:col.id }}{% endif %}"{% endif %}>
+
+                        {% if col.align == "center" %}<div class="d-flex justify-content-center">{% elif col.align == "end" %}<div class="d-flex justify-content-end">{% endif %}
+                          {% include "tables/blocks/cell.html" with item=item col=col actions=t.actions_row %}
+                        {% if col.align == "center" or col.align == "end" %}</div>{% endif %}
+                      </td>
+                    {% endfor %}
+                  </tr>
+                {% empty %}
+                  <tr>
+                    <td colspan="{{ t.columns|length }}" class="text-center py-4 text-muted">
+                      <i class="bi bi-inbox display-6 d-block mb-2"></i>
+                      Нет данных
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {% else %}
+        {# Нет данных — пустое состояние #}
+        <div class="card-body">
+          {% include "tables/blocks/empty.html" with icon=t.empty_icon message=t.empty_message hint=t.empty_hint link=t.empty_link %}
+        </div>
+      {% endif %}
+
+    </div>
+
+    {# Пагинация #}
+    {% if t.items and pagination.is_paginated %}
+      {% include "paginator/components/pagination.html" with config=pagination %}
+    {% endif %}
+
+  </div>
+
+  {# Дополнительный HTML #}
+  {% if t.extra_html %}
+    {{ t.extra_html|safe }}
+  {% endif %}
+
+{% endwith %}

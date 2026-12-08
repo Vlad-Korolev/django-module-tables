@@ -1,0 +1,28 @@
+{% comment %}
+django_modules/tables/templates/tables/blocks/actions/row/htmx.html
+   Действие строки: HTMX-запрос (удаление, быстрое действие).
+   Параметры: action, item
+   Слоты: —
+{% endcomment %}
+
+{% load table_tags %}
+
+{% if action.url_value %}
+  {% url action.url action.url_value as action_url %}
+{% elif action.url_param %}
+  {% url action.url item|getattr:action.url_param as action_url %}
+{% else %}
+  {% url action.url item.uuid as action_url %}
+{% endif %}
+
+{% if action_url %}
+  <button type="button" class="btn btn-link {{ action.css_class }} p-0 border-0 lh-1"
+          title="{{ action.label }}"
+          data-bs-toggle="tooltip"
+          hx-{{ action.method|lower }}="{{ action_url }}"
+          hx-target="{{ action.target }}"
+          hx-swap="innerHTML"
+          {% if action.confirm %}hx-confirm="{{ action.confirm }}"{% endif %}>
+    <i class="bi {{ action.icon }}"></i>
+  </button>
+{% endif %}

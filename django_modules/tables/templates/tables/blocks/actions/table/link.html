@@ -1,0 +1,15 @@
+{% comment %}
+django_modules/tables/templates/tables/blocks/actions/table/link.html
+   Действие таблицы: ссылка в шапке.
+   Параметры: action
+   Слоты: —
+{% endcomment %}
+
+{% if action.url %}
+  <a href="{{ action.url }}"
+     class="p-1 text-secondary text-decoration-none {{ action.css_class }}"
+     title="{{ action.label }}">
+    <i class="bi {{ action.icon|default:'bi-link' }}"></i>
+    {% if action.label %}<span class="d-none d-md-inline ms-1">{{ action.label }}</span>{% endif %}
+  </a>
+{% endif %}

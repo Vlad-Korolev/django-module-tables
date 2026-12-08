@@ -1,0 +1,14 @@
+{% comment %}
+django_modules/tables/templates/tables/blocks/permission.html
+   Сообщение об отсутствии прав на просмотр таблицы.
+   Параметры: message, hint
+   Слоты: —
+{% endcomment %}
+
+<div class="text-center py-5 text-muted">
+  <i class="bi bi-shield-lock display-4 d-block mb-2 opacity-50"></i>
+  <span class="fw-medium d-block mb-1">{{ message|default:"Недостаточно прав для просмотра" }}</span>
+  {% if hint %}
+    <p class="small text-muted mb-0">{{ hint }}</p>
+  {% endif %}
+</div>
