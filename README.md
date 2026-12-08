@@ -63,6 +63,7 @@ from apps.modules.tables import ...
 по любому пути: важно, чтобы импорт и запись в `INSTALLED_APPS` совпадали.
 
 Для пагинации скопируйте также `paginator/` в `apps/modules/paginator/`.
+
 ## Быстрый старт
 
 ```python
