@@ -1,4 +1,4 @@
-# django_module/tables/templatetags/table_tags.py
+﻿# tables/templatetags/table_tags.py
 """Шаблонные теги и фильтры расширения tables."""
 
 import builtins
@@ -124,3 +124,4 @@ def check_perm(context, permission, obj=None):
         except Exception:  # noqa: BLE001 - rules не должен ломать рендер
             pass
     return bool(user.has_perm(permission, obj))
+

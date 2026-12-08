@@ -1,4 +1,4 @@
-# django_module/tables/config/actions_row.py
+﻿# tables/config/actions_row.py
 
 """Действия строки: ActionRowLink, ActionRowModal, ActionRowHtmx, ActionRowBadge."""
 
@@ -82,3 +82,4 @@ class ActionRowBadge(ActionRowBase):
 
     kind: str = field(init=False, default="badge")
     template: str = field(init=False, default="tables/blocks/actions/row/badge.html")
+

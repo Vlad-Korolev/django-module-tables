@@ -1,4 +1,4 @@
-# django_module/tables/config/__init__.py
+﻿# tables/config/__init__.py
 
 from .table import Column, TableConfig
 from .actions_row import (
@@ -33,3 +33,4 @@ __all__ = [
     "ActionTableExport",
     "ActionTableColumns",
 ]
+

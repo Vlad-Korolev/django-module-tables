@@ -1,14 +1,14 @@
-# django_module/tables/__init__.py
+﻿# tables/__init__.py
 """Таблицы: конфигурация, действия, сортировка и шаблонные теги.
 
 Публичный API::
 
-    from django_module.tables import Column, TableConfig, ActionRowLink
+    from tables import Column, TableConfig, ActionRowLink
 
 Шаблон: ``tables/components/table.html``.
 Скрипты: ``tables/js/{table_columns,table_copy,table_csv}.js``.
 """
-__version__ = "2.0.0"
+__version__ = "3.0.0"
 
 
 from .config import (
@@ -45,3 +45,4 @@ __all__ = [
     "resolve_sort",
     "toggle_sort",
 ]
+

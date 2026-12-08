@@ -1,7 +1,6 @@
 # tables — таблицы
 
-
-> Самостоятельный пакет и отдельный git-репозиторий. Для пагинации опционально нужен модуль `paginator`.
+> Готовое к копированию Django-приложение: папка `tables/` копируется в `apps/modules/tables/`. Пагинация опционально требует `paginator/`.
 
 Декларативные таблицы списков: колонки, сортировка, действия строк и шапки,
 пустые состояния, проверка прав, выбор видимых колонок и экспорт CSV/Excel/HTML.
@@ -18,14 +17,14 @@
 - Действия строки: ссылка, модалка; действия шапки: ссылка, модалка,
   экспорт, выбор колонок.
 - Проверка права на таблицу и на каждое действие.
-- HTMX-навигация и пагинация (через [`django-module-paginator`](https://github.com/Vlad-Korolev/django-module-paginator)).
+- HTMX-навигация и пагинация (через скопированный `paginator/`).
 - Экспорт CSV/Excel/HTML на клиенте.
 - Пустое состояние и состояние «нет прав».
 
 ## Состав
 
 ```text
-django_module/tables/
+tables/
 ├── config/
 │   ├── table.py          # Column, TableConfig
 │   ├── actions_row.py    # ActionRowLink, ActionRowModal
@@ -39,45 +38,35 @@ django_module/tables/
 └── static/tables/js/{table_columns,table_copy,table_csv}.js
 ```
 
-## Установка
+## Копирование в проект
 
-Установка из публичного git-репозитория (тег `v1.0.2`):
+Скопируйте папку `tables/` из этого репозитория в `apps/modules/tables/`
+проекта:
 
-```bash
-pip install "django-module-tables @ git+https://github.com/Vlad-Korolev/django-module-tables.git@v2.0.0"
+```powershell
+Copy-Item -Recurse ".\tables" "D:\path\to\project\apps\modules\tables"
 ```
+
+`apps/modules/__init__.py` — пустой файл (создайте, если его нет).
 
 ```python
-INSTALLED_APPS += ["django_module.tables"]
+INSTALLED_APPS += ["apps.modules.tables"]
 ```
 
-Для таблицы без пагинации других модулей не нужно.
-
-Если нужна пагинация, установите её отдельно:
-
-```bash
-pip install "django-module-paginator @ git+https://github.com/Vlad-Korolev/django-module-paginator.git@v2.0.0"
-```
+Импорты в проекте:
 
 ```python
-INSTALLED_APPS += ["django_module.paginator"]
+from apps.modules.tables import ...
 ```
 
-Скрипты (в `base.html`):
+`AppConfig.name` вычисляется через `__package__`, поэтому приложение работает
+по любому пути: важно, чтобы импорт и запись в `INSTALLED_APPS` совпадали.
 
-```django
-<script src="{% static 'tables/js/table_columns.js' %}" defer></script>
-<script src="{% static 'tables/js/table_copy.js' %}" defer></script>
-<script src="{% static 'tables/js/table_csv.js' %}" defer></script>
-```
-
-CSS: отдельного файла нет — таблица использует Bootstrap. Для пагинации
-подключите `paginator/css/pagination.css`.
-
+Для пагинации скопируйте также `paginator/` в `apps/modules/paginator/`.
 ## Быстрый старт
 
 ```python
-from django_module.tables import (
+from apps.modules.tables import (
     ActionRowLink, ActionRowModal, ActionTableExport,
     Column, TableConfig, resolve_sort,
 )
@@ -202,6 +191,7 @@ next_url = build_sort_url(request, page_url=request.path,
 ## Тесты
 
 ```bash
+pip install -r requirements-dev.txt
 pytest tests/test_tables.py
 ```
 
@@ -209,12 +199,12 @@ pytest tests/test_tables.py
 
 - Django ≥ 4.2, Bootstrap 5.3, Bootstrap Icons;
 - HTMX 1.9+ — сортировка и переходы;
-- `django_module.paginator` — если нужна пагинация;
+- `apps.modules.paginator` — если нужна пагинация;
 - `django-rules` — опционально.
 
 ## Миграция из `apps.extensions`
 
-Импорты: `apps.extensions.tables...` → `django_module.tables...`.
+Импорты: `apps.extensions.tables...` → `apps.modules.tables...`.
 
 Старые пути шаблонов:
 
@@ -229,6 +219,13 @@ pytest tests/test_tables.py
 Тег `russian_plural` заменён на `{% plural_ru %}` из `table_tags`;
 `item.get_documents_url` — на `Column.link_field`.
 
+## Обновление копии
+
+1. Возьмите новый тег в этом репозитории.
+2. Сравните папку модуля с копией в проекте.
+3. Перенесите изменения, сохранив локальные правки проекта.
+4. Обновите `UPSTREAM.md` в копии и прогоните тесты проекта.
+
 ## Ограничения
 
 - `status`-колонка требует перечисленных атрибутов; для других контрактов
@@ -236,3 +233,4 @@ pytest tests/test_tables.py
 - Экспорт работает по видимым колонкам DOM; серверный экспорт не входит.
 - Одна таблица — один `table_id`; при нескольких таблицах на странице
   задавайте id явно.
+

@@ -1,4 +1,4 @@
-# django_module/tables/utils/sorting.py
+﻿# tables/utils/sorting.py
 """Сортировка таблиц: допустимые поля, разбор sort и сборка URL."""
 
 from django.http import QueryDict
@@ -53,3 +53,4 @@ def build_sort_url(request, *, page_url: str = "", current_sort: str = "", colum
     params["sort"] = toggle_sort(current_sort, column_sort)
 
     return f"{base}?{params.urlencode()}" if params else base
+

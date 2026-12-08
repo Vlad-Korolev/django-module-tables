@@ -9,7 +9,7 @@ from django.template import Context, Template
 from django.template.loader import render_to_string
 from django.test import RequestFactory
 
-from django_module.tables import (
+from tables import (
     ActionRowBadge,
     ActionRowHtmx,
     ActionRowLink,
@@ -298,7 +298,7 @@ def test_plural_ru_tag():
 
 def test_check_perm_falls_back_without_rules(monkeypatch, user):
     from django.contrib.auth.models import Permission
-    from django_module.tables.templatetags import table_tags
+    from tables.templatetags import table_tags
 
     permission = Permission.objects.get(codename="view_group")
     user.user_permissions.add(permission)

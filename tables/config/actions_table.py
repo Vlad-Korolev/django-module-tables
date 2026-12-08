@@ -1,4 +1,4 @@
-# django_module/tables/config/actions_table.py
+﻿# tables/config/actions_table.py
 
 """Действия шапки таблицы: ActionTableModal, ActionTableLink,
 ActionTableExport, ActionTableColumns."""
@@ -72,3 +72,4 @@ class ActionTableColumns(ActionTableBase):
 
     kind: str = field(init=False, default="columns")
     template: str = field(init=False, default="tables/blocks/actions/table/columns.html")
+

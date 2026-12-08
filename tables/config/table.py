@@ -1,4 +1,4 @@
-# django_module/tables/config/table.py
+﻿# tables/config/table.py
 
 """Конфигураторы таблицы и колонок: Column, TableConfig."""
 
@@ -163,3 +163,4 @@ class TableConfig:
             elif value is not None:
                 result[field_name] = value
         return result
+
