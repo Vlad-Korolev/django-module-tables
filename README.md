@@ -41,16 +41,26 @@ django_modules/tables/
 
 ## Установка
 
-Установка из публичного git-репозитория (тег `v1.0.1`):
+Установка из публичного git-репозитория (тег `v1.0.2`):
 
 ```bash
-pip install "django-module-tables @ git+https://github.com/Vlad-Korolev/django-module-tables.git@v1.0.1"
+pip install "django-module-tables @ git+https://github.com/Vlad-Korolev/django-module-tables.git@v1.0.2"
 ```
 
-Пакет самодостаточен: локальная папка и остальные модули не нужны.
+```python
+INSTALLED_APPS += ["django_modules.tables"]
+```
+
+Для таблицы без пагинации других модулей не нужно.
+
+Если нужна пагинация, установите её отдельно:
+
+```bash
+pip install "django-module-paginator @ git+https://github.com/Vlad-Korolev/django-module-paginator.git@v1.0.1"
+```
 
 ```python
-INSTALLED_APPS += ["django_modules.tables", "django_modules.paginator"]
+INSTALLED_APPS += ["django_modules.paginator"]
 ```
 
 Скрипты (в `base.html`):

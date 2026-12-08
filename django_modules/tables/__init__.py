@@ -8,7 +8,7 @@
 Шаблон: ``tables/components/table.html``.
 Скрипты: ``tables/js/{table_columns,table_copy,table_csv}.js``.
 """
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 
 from .config import (
